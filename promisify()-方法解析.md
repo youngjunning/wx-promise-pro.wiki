@@ -18,20 +18,22 @@ const promisify = (api) => {
 
 用` wx.login` 做个例子：
 
-这里login就成了这样一个方法:
+这里 wx.login 就成了这样一个方法:
 
 ```js
-const login = (options, ...params) => {
+const wx.login = (options, ...params) => {
     return new Promise((resolve, reject) => {
         //...
     });
 }
 ```
 
-此时调用 `login` 的话就会得到一个 `Promise` 对象，就可以使用 `then` 和 `catch` 了:
+我们会把重构过的 `wx.login` 传递给 `wx.pro.login` 对象保存起来。
+
+此时调用 `wx.pro.login` 的话就会得到一个 `Promise` 对象，就可以使用 `then` 和 `catch` 了:
 
 ```js
-login().then((res)=>{
+login(options).then((res)=>{
     //success
 }).catch((res)=>{
     //fail
