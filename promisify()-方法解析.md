@@ -33,7 +33,7 @@ const wx.login = (options, ...params) => {
 此时调用 `wx.pro.login` 的话就会得到一个 `Promise` 对象，就可以使用 `then` 和 `catch` 了:
 
 ```js
-wx.login(options).then((res)=>{
+wx.pro.login(options).then((res)=>{
     //success
 }).catch((res)=>{
     //fail
